@@ -1,0 +1,73 @@
+{
+  "dataset": "liar",
+  "model": "bow_nb",
+  "representation": "bow",
+  "classifier": "nb",
+  "seed": 42,
+  "task": "binary (1 = fake, 0 = real)",
+  "text_column": "text_clean",
+  "best_params": {
+    "alpha": 1,
+    "binary": true,
+    "ngram_range": [
+      1,
+      4
+    ]
+  },
+  "best_cv_macro_f1": 0.605674815086368,
+  "best_cv_macro_f1_std": 0.00846226374693525,
+  "cv": {
+    "splitter": "StratifiedKFold",
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 42,
+    "scoring": "f1_macro",
+    "fitted_on": "train only"
+  },
+  "param_grid": {
+    "ngram_range": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "binary": [
+      false,
+      true
+    ],
+    "alpha": [
+      0.03,
+      0.1,
+      0.3,
+      1,
+      3
+    ]
+  },
+  "grid_extended": true,
+  "fixed_settings": {
+    "analyzer": "word",
+    "token_pattern": "\\w+|[^\\w\\s]",
+    "min_df": 2,
+    "classifier": {}
+  },
+  "vocabulary_size": 52377,
+  "probabilities": "native predict_proba",
+  "final_fit": "train only (validation used for selection, test untouched)",
+  "versions": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.6.0",
+    "pandas": "3.1.2"
+  }
+}

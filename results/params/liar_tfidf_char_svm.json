@@ -1,0 +1,79 @@
+{
+  "dataset": "liar",
+  "model": "tfidf_char_svm",
+  "representation": "tfidf_char",
+  "classifier": "svm",
+  "seed": 42,
+  "task": "binary (1 = fake, 0 = real)",
+  "text_column": "text_clean",
+  "best_params": {
+    "C": 0.03,
+    "class_weight": "balanced",
+    "ngram_range": [
+      2,
+      5
+    ],
+    "sublinear_tf": true
+  },
+  "best_cv_macro_f1": 0.6069411368912055,
+  "best_cv_macro_f1_std": 0.009297108571299959,
+  "cv": {
+    "splitter": "StratifiedKFold",
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 42,
+    "scoring": "f1_macro",
+    "fitted_on": "train only"
+  },
+  "param_grid": {
+    "ngram_range": [
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        2,
+        6
+      ]
+    ],
+    "sublinear_tf": [
+      false,
+      true
+    ],
+    "C": [
+      0.003,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1
+    ],
+    "class_weight": [
+      null,
+      "balanced"
+    ]
+  },
+  "grid_extended": true,
+  "fixed_settings": {
+    "analyzer": "char_wb",
+    "token_pattern": null,
+    "min_df": 2,
+    "classifier": {
+      "max_iter": 10000,
+      "random_state": 42
+    }
+  },
+  "vocabulary_size": 47456,
+  "probabilities": "CalibratedClassifierCV(method='sigmoid', cv=StratifiedKFold(5, shuffle=True, 42)) around the tuned LinearSVC",
+  "final_fit": "train only (validation used for selection, test untouched)",
+  "versions": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.6.0",
+    "pandas": "3.1.2"
+  },
+  "plain_svm_validation_macro_f1": 0.637753569770934
+}

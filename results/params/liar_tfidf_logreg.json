@@ -1,0 +1,83 @@
+{
+  "dataset": "liar",
+  "model": "tfidf_logreg",
+  "representation": "tfidf",
+  "classifier": "logreg",
+  "seed": 42,
+  "task": "binary (1 = fake, 0 = real)",
+  "text_column": "text_clean",
+  "best_params": {
+    "C": 1,
+    "class_weight": "balanced",
+    "ngram_range": [
+      1,
+      3
+    ],
+    "sublinear_tf": false
+  },
+  "best_cv_macro_f1": 0.6134024264431956,
+  "best_cv_macro_f1_std": 0.0036912212015725787,
+  "cv": {
+    "splitter": "StratifiedKFold",
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 42,
+    "scoring": "f1_macro",
+    "fitted_on": "train only"
+  },
+  "param_grid": {
+    "ngram_range": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "sublinear_tf": [
+      false,
+      true
+    ],
+    "C": [
+      0.03,
+      0.1,
+      0.3,
+      1,
+      3,
+      10,
+      30
+    ],
+    "class_weight": [
+      null,
+      "balanced"
+    ]
+  },
+  "grid_extended": true,
+  "fixed_settings": {
+    "analyzer": "word",
+    "token_pattern": "\\w+|[^\\w\\s]",
+    "min_df": 2,
+    "classifier": {
+      "max_iter": 1000,
+      "random_state": 42
+    }
+  },
+  "vocabulary_size": 45133,
+  "probabilities": "native predict_proba",
+  "final_fit": "train only (validation used for selection, test untouched)",
+  "versions": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.6.0",
+    "pandas": "3.1.2"
+  }
+}
