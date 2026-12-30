@@ -1,0 +1,26 @@
+# Environment for Lina's part: A3 classical models, B1 LIME, ELI5 on linear models.
+# Verified with Python 3.13.9. Install in a fresh virtual environment:
+#     python -m venv .venv && source .venv/bin/activate
+#     pip install -r requirements-lina.txt
+#
+# Only direct dependencies are pinned; pip resolves the rest.
+# This file is separate from Notebooks/requirements.txt (Andy's), which is left untouched.
+
+# scikit-learn is pinned to 1.9.1 on purpose:
+#  - eli5 0.16.0 cannot be imported with scikit-learn 1.10.0 (it imports PassiveAggressiveClassifier,
+#    which 1.10 no longer exports);
+#  - a pickled model (models/*.joblib) must be loaded with the same scikit-learn version it was saved with.
+# Retrained lr_unigram gave identical results on 1.9.1 and 1.10.0 (same hyperparameters, same predictions).
+scikit-learn==1.9.1
+eli5==0.16.0
+lime==0.2.0.1
+
+numpy==2.6.0
+scipy==1.18.1
+pandas==3.1.2
+joblib==1.6.0
+matplotlib==3.11.2
+
+# running the notebooks
+ipykernel==7.4.0
+ipython==9.19.1
