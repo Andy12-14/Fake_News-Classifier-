@@ -21,7 +21,9 @@ These rules apply to Lina's work (Member 2) on branch `lina-classical-models`.
   so cross-validation fits it on training folds only.
 - Tuning: GridSearchCV on train only, StratifiedKFold(5, shuffle=True, random_state=42),
   scoring="f1_macro". If the best value of a hyperparameter sits on the edge of its grid,
-  extend the grid (decided from CV scores only) and say so in the notebook.
+  extend the grid (decided from CV scores only) and say so in the notebook. Extend each grid
+  at most twice; if a model still lands on an edge with a CV gain (from the last extension)
+  smaller than one CV standard deviation, stop and note it in the notebook.
 - Model selection: validation set. The test set is used ONLY when I explicitly say
   the models are frozen.
 - Main metric: macro-F1. Also report accuracy, per-class F1, confusion matrix,
@@ -68,7 +70,7 @@ These rules apply to Lina's work (Member 2) on branch `lina-classical-models`.
   after I say the models are frozen, with the same saved model (no refit).
 
 ### Code and formats
-- Shared helpers live in a small module `src/classical/` (to be created in Phase 1).
+- Shared helpers live in a small module `src/classical/` (created in Phase 0).
 - 6-class predictions follow Andy's existing file: dataset="liar6", class names as y_true / y_pred,
   one `prob_<class>` column per class (barely-true, false, half-true, mostly-true, pants-fire, true).
   Binary predictions use dataset="liar" or "isot" and 0/1 labels.
@@ -76,7 +78,22 @@ These rules apply to Lina's work (Member 2) on branch `lina-classical-models`.
 ### Models and XAI
 - SVM probabilities: CalibratedClassifierCV for predict_proba, ROC-AUC and the predictions files;
   ELI5 uses the raw coefficients of the plain (uncalibrated) LinearSVC.
+- The calibrated SVM is the official SVM model: it is the one in the prediction files, so y_pred
+  always matches the probabilities. The plain SVM's validation scores are added to the metrics
+  table as extra rows `*_svm_raw` (not candidates, no predictions file, ROC-AUC from the decision
+  function). Calibration shifts the decision threshold (the calibrated SVMs predict ~35% fake on
+  LIAR validation against 48% true), so the notebooks explain this effect in their Observations.
 - LIAR metadata features: `subject` as multi-hot over its comma-separated tags, `context` as its
   own TF-IDF, other categorical columns one-hot with handle_unknown="ignore".
 - Out of my scope (Member 4): TextExplainer, character-level shortcuts, PermutationImportance,
   cross-dataset study. I hand over fitted models and weight tables.
+
+### Reference models (decided at review, 2026-12-30)
+All 9 LIAR-binary systems are statistically tied on validation (paired bootstrap), so validation
+alone does not choose the reference models:
+- `tfidf_logreg` (word 1-3-gram TF-IDF + LR): reference text model for Phase 2 (text vs. text +
+  metadata) and for the main ELI5 analysis (best CV macro-F1, readable features).
+- `tfidf_char_logreg`: the character-level part of the ELI5 work.
+- LR vs. SVM comparison in ELI5: `tfidf_logreg` vs. `tfidf_svm_raw` (the plain LinearSVC). Both
+  use identical features (same vectorizer settings and vocabulary, checked in
+  `a3_classical_liar_binary.ipynb`), so differences come from the classifier only.

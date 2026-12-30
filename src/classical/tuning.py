@@ -40,7 +40,10 @@ def _ordered_values(name, values):
 
 
 def edge_report(search, grid):
-    """Ordered hyperparameters whose best value is the lowest or the highest of their grid (CLAUDE.md: extend the grid then).
+    """Ordered hyperparameters whose best value is the lowest or the highest of their grid.
+
+    CLAUDE.md: extend such a grid (at most twice); if the model still lands on an edge and the CV gain of the last
+    extension is smaller than one CV standard deviation, stop and note it in the notebook.
 
     A grid needs at least 3 values to have an interior. Note that a lowest edge is sometimes a natural floor
     (for example ngram_range (1, 1)); the notebook says so when it applies.
